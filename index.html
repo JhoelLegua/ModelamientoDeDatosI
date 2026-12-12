@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudio Interactivo · Modelamiento de Datos I (Sesiones 1–10)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">M8</div>
+        <div>
+          <div class="brand-title">Guía de Estudio</div>
+          <div class="brand-sub">Modelamiento de Datos I</div>
+        </div>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-head">
+          <span>Tu progreso</span>
+          <strong id="progress-label">0 / 10 sesiones</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav class="nav-modes">
+        <button class="mode-btn active" data-view="learn">1. Aprender (Sesiones 1–10)</button>
+        <button class="mode-btn" data-view="labs">2. Laboratorios en Vivo (7)</button>
+        <button class="mode-btn" data-view="glossary">3. Diccionario de Código</button>
+        <button class="mode-btn" data-view="practice">4. Quizzes y Flashcards</button>
+      </nav>
+
+      <div class="sidebar-divider">Ruta de Sesiones</div>
+      <div class="session-list" id="session-list"></div>
+
+      <div class="sidebar-footer">
+        <button class="ghost-btn" id="reset-progress-btn" title="Reiniciar avance guardado">Reiniciar progreso</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">☰</button>
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="global-search"
+            placeholder="Buscar cualquier término, fórmula o parámetro (ej. alpha, Gini, stratify, SMOTE, MAE)..."
+            autocomplete="off"
+          />
+          <div class="search-results hidden" id="search-results"></div>
+        </div>
+        <button class="theme-btn" id="theme-toggle" title="Cambiar modo claro/oscuro">Modo oscuro</button>
+      </header>
+
+      <main class="content" id="main-content">
+        <!-- VIEW: LEARN -->
+        <section id="view-learn" class="view active"></section>
+
+        <!-- VIEW: LABS -->
+        <section id="view-labs" class="view hidden">
+          <div class="view-header">
+            <span class="kicker">Aprender viendo cómo reaccionan los algoritmos</span>
+            <h1>Laboratorios Interactivos</h1>
+            <p class="lead">Mueve los deslizadores y observa en tiempo real qué hace cada parámetro. No necesitas memorizar teoría: pruébalo y míralo ocurrir.</p>
+          </div>
+          <div class="lab-tabs" id="lab-tabs"></div>
+          <div class="lab-stage" id="lab-stage"></div>
+        </section>
+
+        <!-- VIEW: GLOSSARY -->
+        <section id="view-glossary" class="view hidden">
+          <div class="view-header">
+            <span class="kicker">Traductor de Python y scikit-learn a español normal</span>
+            <h1>Diccionario de Código y Parámetros</h1>
+            <p class="lead">Cada función, métrica y parámetro que aparece en tus 10 cuadernos, explicado en lenguaje cotidiano y con ejemplos prácticos.</p>
+          </div>
+          <div class="glossary-controls">
+            <input type="search" id="glossary-filter" placeholder="Filtrar término (ej. fit, predict_proba, alpha, drop='first')..." />
+            <div class="chip-row" id="glossary-chips"></div>
+          </div>
+          <div class="glossary-grid" id="glossary-grid"></div>
+        </section>
+
+        <!-- VIEW: PRACTICE -->
+        <section id="view-practice" class="view hidden">
+          <div class="view-header">
+            <span class="kicker">Comprueba lo que ya dominas</span>
+            <h1>Práctica Activa: Quizzes y Flashcards</h1>
+            <p class="lead">Alterna entre preguntas tipo control de lectura con explicación inmediata y tarjetas de repaso rápido.</p>
+          </div>
+          <div class="practice-switch">
+            <button class="pill-btn active" data-practice="quiz">Mini-Examen (30 preguntas)</button>
+            <button class="pill-btn" data-practice="flashcards">Flashcards de Repaso (27 tarjetas)</button>
+          </div>
+          <div id="practice-body"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="labs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
